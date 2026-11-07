@@ -1,0 +1,17 @@
+{
+ "thinking": false,
+ "use_format": false,
+ "use_cot_caption": false,
+ "use_cot_language": false,
+ "inference_steps": 8,
+ "batch_size": 1,
+ "use_random_seed": false,
+ "audio_format": "wav",
+ "time_signature": "4",
+ "bpm": 90,
+ "keyscale": "D minor",
+ "audio_duration": 48,
+ "prompt": "Relaxing ancient Greek village and safe room music for a retro JRPG, instrumental, 90 BPM, D minor, 4/4. Warm gentle melody on plucked lyre and soft wooden flute, light harp arpeggios, soft pizzicato strings, mellow upright bass, subtle shaker and soft hand percussion, a few music box bell notes. Peaceful, cozy, hopeful after a hard fight, gentle and quiet, flowing melody with variation, no vocals.",
+ "lyrics": "[Intro - soft lyre]\n\n[Main Theme - flute melody, gentle]\n\n[B Section - harp and pizzicato strings]\n\n[Main Theme - soft reprise]",
+ "seed": 2102
+}

@@ -6,6 +6,31 @@ installed at `D:\Projects\ACE-Step-1.5` (own venv in `.venv`). Used for story 10
 - `run_api_int8.py`: starts the ACE-Step REST API on `127.0.0.1:8001` with INT8 weight-only quantization.
   The stock API server has no INT8 option, so the launcher patches the default; the ACE-Step repo is left untouched.
 - `generate.py`: standard-library client. Submits one job, polls, downloads the WAV. `--src` turns the job into a cover task.
+  Repaint/reference jobs set `task_type`, `src_audio_path`, `reference_audio_path` directly in the request JSON.
+- `make_loop.py`: `trim` cuts the generated fade-out at the last whole bar (makes a clean game loop);
+  `head` repeats the first N bars of a clip (source for cover/repaint). Run with ACE-Step's venv python.
+- `requests/`: the exact request JSONs of the shipped tracks (`calm`, `combat`, `advanced`, `boss`) and the
+  runner-up alternatives (`alt_*`). Placeholders like `<abs path: x.wav>` must be replaced with a real absolute path.
+
+## Known issues (seen in M6-pre, Nov 2026)
+
+- **Server crash (exit 139, native)** about once every 3-5 jobs, always while offloading the INT8 DiT back to CPU.
+  Nothing is lost except the running job: restart the server and resubmit.
+- **Every track ends with a fade-out** (even with "no fade" in the caption). Always run `make_loop.py trim` before
+  putting a track in the game.
+- Model load is 30 s to 2 min (cold disk cache). Jobs take 20 s to 2.5 min for 48 s of audio.
+
+## Recipes that worked
+
+| Goal | How |
+| --- | --- |
+| New track | text2music with a detailed caption + structure tags in `lyrics` (`[Intro - brass fanfare]\n\n[Main Theme]...`) |
+| Same sound, new tempo/feel | text2music + `reference_audio_path` = a track you like (timbre/mix only, not melody) |
+| Same melody, new arrangement | `task_type: cover` + `src_audio_path`, `audio_cover_strength` 0.5-0.8 (keeps tempo and length) |
+| Keep the opening, extend it | `make_loop.py head`, then `task_type: repaint`, `chunk_mask_mode: explicit`, `repainting_start` = end of the part to keep, `repainting_end: -1` |
+
+Captions: ask for "warm clean mix"; words like "screaming", "distorted", "dissonant", "frantic" made the
+boss tracks harsh and were rejected.
 
 ## Hardware profile (tier1: RTX 3050 Ti, 4 GB)
 

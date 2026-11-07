@@ -1,0 +1,18 @@
+{
+ "thinking": false,
+ "use_format": false,
+ "use_cot_caption": false,
+ "use_cot_language": false,
+ "inference_steps": 8,
+ "batch_size": 1,
+ "use_random_seed": false,
+ "audio_format": "wav",
+ "time_signature": "4",
+ "bpm": 176,
+ "keyscale": "D minor",
+ "audio_duration": 48,
+ "prompt": "Intense high-speed retro JRPG battle theme with an ancient Greek flavor, instrumental, 176 BPM, D minor, 4/4. Same heroic brass melody style as a normal battle, but faster and more urgent: rapid pulsing synth arpeggio driving underneath, double-time snare and relentless kick, racing string runs, brass fanfare stabs, plucked lyre and aulos countermelody, syncopated electric bass, bells and crash cymbals. Challenging, high-stakes, adrenaline, constantly developing sections, no vocals.",
+ "lyrics": "[Intro - pulsing synth arpeggio and drums]\n\n[Main Theme - fast brass melody, full band]\n\n[B Section - racing strings and lyre]\n\n[Main Theme - variation, even more intense]",
+ "seed": 2101,
+ "reference_audio_path": "<abs path: t3_combat_2101.wav>"
+}

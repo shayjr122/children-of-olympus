@@ -1,0 +1,22 @@
+{
+ "prompt": "Intense high-speed retro JRPG boss battle theme with an ancient Greek flavor, instrumental, 176 BPM, D minor, 4/4. Continues the same heroic brass melody and band without stopping: rapid pulsing synth arpeggio, double-time snare and relentless kick, racing string runs, brass fanfare stabs, plucked lyre and aulos countermelody, syncopated electric bass, bells and crash cymbals. The melody keeps developing into longer phrases with a new B melody and a big return of the main theme. Continuous full energy from start to end, no quiet parts, no breakdown, no silence, no fade, colorful, warm clean mix, no vocals.",
+ "lyrics": "[Main Theme - full band]\n\n[B Section - new longer melody, full energy]\n\n[Main Theme - big return, full band]",
+ "bpm": 176,
+ "keyscale": "D minor",
+ "time_signature": "4",
+ "audio_duration": 49.03,
+ "task_type": "repaint",
+ "src_audio_path": "<abs path: src_boss_adv2102_loop.wav>",
+ "chunk_mask_mode": "explicit",
+ "repainting_start": 10.909,
+ "repainting_end": -1,
+ "thinking": false,
+ "use_format": false,
+ "use_cot_caption": false,
+ "use_cot_language": false,
+ "inference_steps": 8,
+ "batch_size": 1,
+ "use_random_seed": false,
+ "audio_format": "wav",
+ "seed": 2603
+}
